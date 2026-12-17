@@ -64,7 +64,7 @@ public function setIdade($idade){
         throw new InvalidArgumentException("A idade precisa ser preenchida");
     }
 
-    if($validaIdade == false){
+    if($validaIdade === false){
         throw new InvalidArgumentException("A idade precisa ser valida");
     }
 
@@ -88,6 +88,10 @@ public function setTelefone($telefone){
     }
 
     $this -> telefone = $telefone;
+}
+
+public function getTelefone(){
+    return $this -> telefone;
 }
 
 }
