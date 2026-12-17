@@ -32,7 +32,7 @@ public function setNomeCompleto($nomeCompleto){
     $this -> nomeCompleto = $nomeCompleto; 
 }
 
-public function getNomeCompelto(){
+public function getNomeCompleto(){
     return $this -> nomeCompleto;
 }
 
@@ -80,6 +80,11 @@ public function getIdade(){
 }
 
 public function setTelefone($telefone){
+    if ($telefone === ""){
+        $this->telefone = "";
+        return;
+    }
+
     $telefone = trim($telefone);
     $telefoneLimpo = preg_replace('/\D/', '', $telefone);
 

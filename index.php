@@ -15,16 +15,16 @@ require_once __DIR__ . "/controlador.php";
     <div class="Conteiner">
         <form method="post"> 
         <label for="nomeCompleto">Digite seu nome:</label>
-        <input type="text" name="nomeCompleto" id="nomeCompleto" placeholder="Digite seu nome" value= "<?=$nome?>">
+        <input type="text" name="nomeCompleto" id="nomeCompleto" placeholder="Digite seu nome" value= "<?=htmlspecialchars($nome)?>">
 
         <label for="email">Digite seu email:</label>
-        <input type="text" name="email" id="email" placeholder="Digite seu email" value="<?=$email?>">
+        <input type="text" name="email" id="email" placeholder="Digite seu email" value="<?=htmlspecialchars($email)?>">
 
         <label for="idade">Digite sua idade:</label>
-        <input type="text" name="idade" id="idade" placeholder="Digite sua idade" value="<?= $idade ?>">
+        <input type="text" name="idade" id="idade" placeholder="Digite sua idade" value="<?= htmlspecialchars($idade) ?>">
 
         <label for="telefone">Digite seu telefone:</label>
-        <input type="text" name="telefone" id="telefone" placeholder="Digite seu telefone" value="<?= $telefone ?>">
+        <input type="text" name="telefone" id="telefone" placeholder="Digite seu telefone" value="<?= htmlspecialchars($telefone) ?>">
 
         <button type="submit">Enviar</button>
 
@@ -37,22 +37,24 @@ require_once __DIR__ . "/controlador.php";
         <?php if($erro === false):?>
 
             <h2>Seus dados:</h2>
-            <p><strong>Seu nome:</strong> <?php echo $pessoa -> getNomeCompelto() ?></p>
+            <p><strong>Seu nome:</strong> <?php echo $pessoa -> getNomeCompleto() ?></p>
             <p><strong>Seu email:</strong> <?php echo $pessoa -> getEmail() ?></p>
             <p><strong>Sua idade:</strong> <?php echo $pessoa -> getIdade() ?></p>
             <p><strong>Seu telefone:</strong> <?php echo $pessoa -> getTelefone() ?></p>
 
             <?php endif?>
 
-
         </div>
 
     <div class="Erro">
             <?php if($_SERVER["REQUEST_METHOD"] === "POST"): ?>
-            <?php if($erro === true)?>
+            <?php if($erro === true) {
+               echo $mensagemErro;
+            }
+                ?>
+            <?php endif?>
+            <?php endif?>
 
-            <?php endif?>
-            <?php endif?>
     </div>
 </body>
 </html>

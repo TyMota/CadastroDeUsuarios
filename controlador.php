@@ -1,10 +1,12 @@
 <?php 
 require_once __DIR__ . "/Pessoa.php";
 
-    $nome = $_POST["nomeCompleto"] ?? "";
-    $email = $_POST["email"] ?? "";
-    $idade = $_POST["idade"] ?? "";
-    $telefone = $_POST["telefone"] ?? "" ;
+$erro = false;
+
+    $nome = htmlspecialchars($_POST["nomeCompleto"] ?? "");
+    $email = htmlspecialchars($_POST["email"] ?? "");
+    $idade = htmlspecialchars($_POST["idade"] ?? "");
+    $telefone = htmlspecialchars($_POST["telefone"] ?? "");
 
     try{
 
@@ -17,7 +19,7 @@ require_once __DIR__ . "/Pessoa.php";
 
     catch (InvalidArgumentException $e){
         $erro = true;
-        echo $e -> getMessage();
+        $mensagemErro = $e -> getMessage();
     }
 
 
